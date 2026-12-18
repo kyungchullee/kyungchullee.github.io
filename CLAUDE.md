@@ -32,11 +32,14 @@ npx prettier --write .                    # printWidth 150, uses @shopify/pretti
 
 ## Deployment
 
-Deployment is **automatic**: pushing to `master` (or `main`) triggers `.github/workflows/deploy.yml`, which builds the site and publishes the result to the `gh-pages` branch. The path filters in that workflow mean edits to the docs (`README.md`, `INSTALL.md`, `CUSTOMIZE.md`, `FAQ.md`) do **not** trigger a rebuild.
+The source and the published site live in **two repos**:
 
-`bin/deploy` is the manual fallback (builds locally, purges unused CSS via `purgecss.config.js`, force-pushes to `gh-pages`). Prefer the automatic workflow — only use `bin/deploy` when CI is unavailable.
+- `kyungchullee/website-source` (**private**, remote `origin`) — this repo; all source and history.
+- `kyungchullee/kyungchullee.github.io` (**public**, remote `public`) — only the built site on `gh-pages`, served at kyungchullee.com. Never push source here.
 
-Note: this repo's default branch is `master`, but the theme's own tooling (`bin/deploy`) defaults `SRC_BRANCH` to `main` — pass `-s master` if running it manually.
+Deployment is **automatic**: pushing to `master` triggers `.github/workflows/deploy.yml`, which builds the site and pushes `_site` to the public repo's `gh-pages` branch using the `DEPLOY_TOKEN` secret (a fine-grained PAT with Contents: read/write on the public repo only — if deploys start failing with auth errors, the token has likely expired). The `CNAME` file keeps the custom domain. The path filters in that workflow mean edits to the docs (`README.md`, `INSTALL.md`, `CUSTOMIZE.md`, `FAQ.md`) do **not** trigger a rebuild.
+
+Do not use `bin/deploy`: it force-pushes to `gh-pages` of whatever remote it's given and is not set up for the two-repo layout.
 
 ## Architecture
 
