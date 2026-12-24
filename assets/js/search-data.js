@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-resources",
           title: "resources",
-          description: "Notes, guides, and materials I have collected and shared.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/resources/";
